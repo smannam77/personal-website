@@ -6,6 +6,8 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
+import MouseGlow from './components/MouseGlow'
+import DotGrid from './components/DotGrid'
 
 function App() {
   useEffect(() => {
@@ -32,6 +34,12 @@ function App() {
 
   return (
     <div className="min-h-screen">
+      {/* Interactive dot grid background */}
+      <DotGrid />
+
+      {/* Mouse glow effect */}
+      <MouseGlow />
+
       {/* Background orbs */}
       <div className="bg-orb bg-orb-1"></div>
       <div className="bg-orb bg-orb-2"></div>

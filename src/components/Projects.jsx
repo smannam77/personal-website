@@ -1,4 +1,6 @@
 import { Github, ExternalLink, Folder } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
+import TiltCard from './TiltCard'
 
 const projects = [
   {
@@ -26,79 +28,87 @@ const projects = [
 ]
 
 function Projects() {
+  const { isDark } = useTheme()
+
   return (
     <section id="projects" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Section title */}
         <div className="flex items-center gap-4 mb-12 reveal">
-          <h2 className="text-3xl font-bold text-white">Projects</h2>
-          <div className="flex-1 h-px bg-dark-600"></div>
+          <h2 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Projects</h2>
+          <div className={`flex-1 h-px ${isDark ? 'bg-dark-600' : 'bg-light-300'}`}></div>
         </div>
 
         {/* Projects grid */}
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, index) => (
-            <div
-              key={index}
-              className="glass-card p-6 group hover:border-accent-cyan/30 transition-all duration-300 hover:-translate-y-1 reveal"
-              style={{ transitionDelay: `${index * 0.1}s` }}
-            >
-              {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 rounded-lg bg-accent-cyan/10 group-hover:bg-accent-cyan/20 transition-colors">
-                  <Folder className="text-accent-cyan" size={24} />
+            <TiltCard key={index} className="reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+              <div className={`glass-card p-6 group transition-all duration-300 tilt-card h-full ${
+                isDark ? 'hover:border-primary-500/30' : 'hover:border-primary-500/30'
+              }`}>
+                {/* Header */}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-3 rounded-lg bg-primary-500/10 group-hover:bg-primary-500/20 transition-colors">
+                    <Folder className="text-primary-500" size={24} />
+                  </div>
+                  <div className="flex gap-3">
+                    <a
+                      href="#"
+                      className={`transition-colors ${
+                        isDark ? 'text-gray-400 hover:text-primary-400' : 'text-gray-500 hover:text-primary-600'
+                      }`}
+                      aria-label="View on GitHub"
+                    >
+                      <Github size={20} />
+                    </a>
+                    <a
+                      href="#"
+                      className={`transition-colors ${
+                        isDark ? 'text-gray-400 hover:text-primary-400' : 'text-gray-500 hover:text-primary-600'
+                      }`}
+                      aria-label="View live"
+                    >
+                      <ExternalLink size={20} />
+                    </a>
+                  </div>
                 </div>
-                <div className="flex gap-3">
-                  <a
-                    href="#"
-                    className="text-gray-400 hover:text-accent-cyan transition-colors"
-                    aria-label="View on GitHub"
-                  >
-                    <Github size={20} />
-                  </a>
-                  <a
-                    href="#"
-                    className="text-gray-400 hover:text-accent-cyan transition-colors"
-                    aria-label="View live"
-                  >
-                    <ExternalLink size={20} />
-                  </a>
+
+                {/* Title and period */}
+                <h3 className={`text-xl font-semibold mb-2 group-hover:text-primary-500 transition-colors ${
+                  isDark ? 'text-white' : 'text-gray-900'
+                }`}>
+                  {project.title}
+                </h3>
+                <p className="text-secondary-500 text-sm mb-4">{project.period}</p>
+
+                {/* Description */}
+                <p className={`text-sm mb-4 leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                  {project.description}
+                </p>
+
+                {/* Highlights */}
+                <ul className="space-y-1 mb-4">
+                  {project.highlights.map((highlight, i) => (
+                    <li key={i} className={`flex items-center gap-2 text-sm ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech stack */}
+                <div className={`flex flex-wrap gap-2 mt-auto pt-4 border-t ${isDark ? 'border-dark-600' : 'border-light-300'}`}>
+                  {project.tech.map(tech => (
+                    <span
+                      key={tech}
+                      className="text-xs text-primary-500 font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              {/* Title and period */}
-              <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-accent-cyan transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-accent-purple text-sm mb-4">{project.period}</p>
-
-              {/* Description */}
-              <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                {project.description}
-              </p>
-
-              {/* Highlights */}
-              <ul className="space-y-1 mb-4">
-                {project.highlights.map((highlight, i) => (
-                  <li key={i} className="flex items-center gap-2 text-gray-300 text-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan"></span>
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech stack */}
-              <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-dark-600">
-                {project.tech.map(tech => (
-                  <span
-                    key={tech}
-                    className="text-xs text-accent-cyan font-mono"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </div>

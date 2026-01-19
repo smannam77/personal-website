@@ -1,4 +1,6 @@
 import { Briefcase, Calendar, MapPin } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
+import TiltCard from './TiltCard'
 
 const experiences = [
   {
@@ -40,19 +42,21 @@ const experiences = [
 ]
 
 function Experience() {
+  const { isDark } = useTheme()
+
   return (
-    <section id="experience" className="py-20 px-4 bg-dark-800/30">
+    <section id="experience" className="py-20 px-4 section-alt">
       <div className="max-w-4xl mx-auto">
         {/* Section title */}
         <div className="flex items-center gap-4 mb-12 reveal">
-          <h2 className="text-3xl font-bold text-white">Experience</h2>
-          <div className="flex-1 h-px bg-dark-600"></div>
+          <h2 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Experience</h2>
+          <div className={`flex-1 h-px ${isDark ? 'bg-dark-600' : 'bg-light-300'}`}></div>
         </div>
 
         {/* Timeline */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-dark-600"></div>
+          <div className={`absolute left-0 md:left-8 top-0 bottom-0 w-px ${isDark ? 'bg-dark-600' : 'bg-light-300'}`}></div>
 
           {/* Experience items */}
           {experiences.map((exp, index) => (
@@ -62,39 +66,45 @@ function Experience() {
               style={{ transitionDelay: `${index * 0.1}s` }}
             >
               {/* Timeline dot */}
-              <div className="absolute left-0 md:left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-accent-cyan border-4 border-dark-900"></div>
+              <div className={`absolute left-0 md:left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-primary-500 border-4 ${
+                isDark ? 'border-dark-900' : 'border-light-50'
+              }`}></div>
 
               {/* Content card */}
-              <div className="glass-card p-6 hover:border-accent-cyan/30 transition-colors">
-                <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="text-xl font-semibold text-white mb-1">{exp.title}</h3>
-                    <div className="flex items-center gap-2 text-accent-cyan">
-                      <Briefcase size={16} />
-                      <span className="text-sm">{exp.company}</span>
+              <TiltCard>
+                <div className={`glass-card p-6 transition-colors tilt-card ${
+                  isDark ? 'hover:border-primary-500/30' : 'hover:border-primary-500/30'
+                }`}>
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
+                    <div>
+                      <h3 className={`text-xl font-semibold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>{exp.title}</h3>
+                      <div className="flex items-center gap-2 text-primary-500">
+                        <Briefcase size={16} />
+                        <span className="text-sm">{exp.company}</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className={`flex items-center gap-2 text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+                        <Calendar size={14} />
+                        <span>{exp.period}</span>
+                      </div>
+                      <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+                        <MapPin size={14} />
+                        <span>{exp.location}</span>
+                      </div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="flex items-center gap-2 text-gray-400 text-sm mb-1">
-                      <Calendar size={14} />
-                      <span>{exp.period}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-500 text-sm">
-                      <MapPin size={14} />
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-                </div>
 
-                <ul className="space-y-2">
-                  {exp.points.map((point, i) => (
-                    <li key={i} className="flex gap-3 text-gray-400 text-sm">
-                      <span className="text-accent-purple mt-1.5">▹</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <ul className="space-y-2">
+                    {exp.points.map((point, i) => (
+                      <li key={i} className={`flex gap-3 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                        <span className="text-secondary-500 mt-1.5">▹</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </TiltCard>
             </div>
           ))}
         </div>
