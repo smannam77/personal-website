@@ -1,0 +1,178 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Based on Jake Gutierrez template (MIT License)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+%-------------------------
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & #2 \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+
+%-------------------------
+% Resume begins
+%-------------------------
+\begin{document}
+
+\begin{center}
+    {\LARGE\bfseries Srikar Mannam} \\ \vspace{1pt}
+    \small (949) 220--6747 $|$
+    \href{mailto:smannam77@gmail.com}{\underline{smannam77@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/srikar-mannam/}{\underline{linkedin.com/in/srikar-mannam}} $|$
+    \href{https://github.com/smannam77}{\underline{github.com/smannam77}}
+\end{center}
+
+%-------------------------
+% Education
+%-------------------------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {University of California San Diego}{La Jolla, CA}
+    {B.S. Cognitive Science (AI, ML \& Neural Computation); Minors: Data Science \& Business Analytics}{Sep 2023 -- Jun 2027}
+  \resumeItemListStart
+    \resumeItem{Relevant Coursework: Deep Learning, Machine Learning, Artificial Intelligence, Data Structures, Mathematical Statistics, Linear Algebra}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-------------------------
+% Experience
+%-------------------------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Undergraduate Researcher --- AI \& Computational Biology}{Jan 2025 -- Present}
+  {Jinich Lab, UC San Diego}{La Jolla, CA}
+\resumeItemListStart
+  \resumeItem{Applied protein language models to predict enzyme-substrate specificity, accelerating experimental prioritization across 1,000+ sequences}
+  \resumeItem{Screened 50+ protein sequence candidates, shortlisting top targets for early-stage drug discovery validation}
+  \resumeItem{Trained TensorFlow and PyTorch models on 10K+ samples, improving prediction reliability through reproducible pipelines}
+  \resumeItem{Automated grading pipelines in Python, reducing manual evaluation time by 80\% for 50+ students per assignment cycle}
+\resumeItemListEnd
+
+\resumeSubheading
+  {Software and Data Intern}{Jun 2025 -- Aug 2025}
+  {Lavner Inc.}{Los Angeles, CA}
+\resumeItemListStart
+  \resumeItem{Analyzed 500+ support tickets using Python and SQL, surfacing recurring issues that informed product fixes}
+  \resumeItem{Launched an internal IT support chatbot using NLP, reducing manual support workload by 40\%}
+  \resumeItem{Achieved 100\% positive feedback from pilot users through iterative testing and debugging of chatbot responses}
+  \resumeItem{Architected a scalable backend supporting 200+ concurrent users, ensuring zero downtime during peak usage}
+\resumeItemListEnd
+
+\resumeSubheading
+  {Machine Learning Project Developer}{Jan 2025 -- Jun 2025}
+  {Data Science Student Society, UC San Diego}{San Diego, CA}
+\resumeItemListStart
+  \resumeItem{Designed and tuned an XGBoost model ($R^2 = 0.96$) to forecast GDP and inflation using macroeconomic indicators}
+  \resumeItem{Engineered 15+ time-series features (lagged, rolling, macro), boosting model performance over baseline}
+  \resumeItem{Benchmarked 5+ regression models using scikit-learn pipelines, selecting XGBoost based on cross-validation performance}
+  \resumeItem{Delivered an end-to-end ML pipeline from data ingestion to model deployment in a 4-person team}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-------------------------
+% Projects
+%-------------------------
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+  {\textbf{GraderBot: Automated LLM Grading} | \emph{Python, FastAPI, LLM APIs, Pydantic}}{Oct 2025 -- Present}
+\resumeItemListStart
+  \resumeItem{Deployed an LLM-powered grading system processing 200+ submissions weekly for a UCSD computational biology course}
+  \resumeItem{Integrated Claude API with structured outputs and retries, achieving consistent grading across submissions}
+  \resumeItem{Created FastAPI services and CLI tools enabling batch grading of 50+ assignments in minutes, not hours}
+  \resumeItem{Engineered a pluggable provider system supporting 3+ LLM backends with Pydantic schema validation}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{FinSage: Behavioral Finance Analytics} | \emph{Python, Flask, React, scikit-learn, ARIMA}}{Sep 2025 -- Present}
+\resumeItemListStart
+  \resumeItem{Developed a full-stack analytics platform analyzing 10K+ trades to identify behavioral patterns (e.g., panic selling)}
+  \resumeItem{Implemented Flask APIs for trade ingestion and ARIMA forecasting, enabling real-time behavioral insights}
+  \resumeItem{Built an interactive React dashboard with 5+ visualization components for trade analysis and performance tracking}
+  \resumeItem{Configured CI/CD with GitHub Actions and MLflow, enabling one-click model retraining and deployment}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-------------------------
+% Technical Skills
+%-------------------------
+\vspace{-2pt}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{
+  \item{
+    \textbf{Languages}: Python, SQL, C++, Java, JavaScript, R \\
+    \textbf{ML/Data}: TensorFlow, PyTorch, scikit-learn, pandas, NumPy, Hugging Face, Matplotlib, Seaborn \\
+    \textbf{Web/Frameworks}: Flask, FastAPI, React, Node.js \\
+    \textbf{Tools}: Git, Docker, AWS, Azure, GitHub Actions, Databricks, Tableau, Power BI, Linux
+  }
+}
+\end{itemize}
+
+\end{document}
